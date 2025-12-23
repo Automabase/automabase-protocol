@@ -1,0 +1,92 @@
+openapi: 3.1.0
+info:
+  title: AutoMabase API
+  description: AutoMabase 协议定义
+  version: 1.0.0
+  contact:
+    name: AutoMabase Team
+  license:
+    name: MIT
+
+servers:
+  - url: https://api.automabase.com/v1
+    description: 生产环境
+  - url: https://api-staging.automabase.com/v1
+    description: 测试环境
+
+paths:
+  /health:
+    get:
+      summary: 健康检查
+      description: 检查 API 服务状态
+      operationId: healthCheck
+      tags:
+        - System
+      responses:
+        '200':
+          description: 服务正常
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: "ok"
+                  timestamp:
+                    type: string
+                    format: date-time
+
+components:
+  schemas:
+    Error:
+      type: object
+      required:
+        - code
+        - message
+      properties:
+        code:
+          type: string
+          description: 错误代码
+        message:
+          type: string
+          description: 错误消息
+        details:
+          type: object
+          description: 错误详情
+
+  responses:
+    NotFound:
+      description: 资源未找到
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            code: "NOT_FOUND"
+            message: "请求的资源不存在"
+
+    BadRequest:
+      description: 请求参数错误
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            code: "BAD_REQUEST"
+            message: "请求参数无效"
+
+    InternalServerError:
+      description: 服务器内部错误
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            code: "INTERNAL_ERROR"
+            message: "服务器内部错误"
+
+tags:
+  - name: System
+    description: 系统相关接口
+

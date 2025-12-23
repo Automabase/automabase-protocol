@@ -1,0 +1,25 @@
+{
+  "name": "automabase-protocol",
+  "version": "1.0.0",
+  "description": "AutoMabase OpenAPI 协议定义",
+  "main": "openapi.yaml",
+  "scripts": {
+    "validate": "swagger-cli validate openapi.yaml",
+    "bundle": "swagger-cli bundle openapi.yaml -o openapi.bundle.yaml",
+    "docs": "redoc-cli bundle openapi.yaml -o docs/index.html",
+    "preview": "redoc-cli serve openapi.yaml"
+  },
+  "keywords": [
+    "openapi",
+    "api",
+    "automabase",
+    "protocol"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "@apidevtools/swagger-cli": "^4.0.4",
+    "@redocly/cli": "^1.10.3"
+  }
+}
+
